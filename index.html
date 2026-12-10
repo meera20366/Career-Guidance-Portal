@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathFinder — Career Guidance Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark">PF</span>
+        <span class="brand-text">
+          <strong>PathFinder</strong>
+          <small>Career Guidance Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-nav="home">Home</button>
+        <button class="nav-btn" data-nav="quiz">Career Quiz</button>
+        <button class="nav-btn" data-nav="careers">Careers &amp; Skills</button>
+        <button class="nav-btn" data-nav="colleges">Colleges &amp; Courses</button>
+        <button class="nav-btn" data-nav="counseling">Counseling</button>
+        <button class="nav-btn hidden" id="navAdminBtn" data-nav="admin">Admin &amp; SQL</button>
+      </nav>
+
+      <div class="auth-area" id="authArea">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="pill-badge">HTML5 + Relational SQL Architecture</span>
+          <h1>Discover the right career path with data-backed guidance.</h1>
+          <p>
+            Take an interactive career aptitude assessment, explore required skills and salary benchmarks,
+            compare accredited colleges &amp; courses, and book 1-on-1 sessions with certified career counselors.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-nav="quiz">Start Career Assessment</button>
+            <button class="btn btn-secondary" data-nav="careers">Explore Career Paths</button>
+            <button class="btn btn-ghost" data-nav="counseling">Book a Counselor</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="userWelcomeBanner" class="welcome-banner hidden"></div>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>How PathFinder Works</h2>
+            <p class="muted">Four integrated modules backed by a normalized 10-table SQL schema.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <article class="feature-card">
+            <div class="feature-num">01</div>
+            <h3>Aptitude Assessment</h3>
+            <p>Answer 8 scenario-based questions across technical, analytical, creative, interpersonal, and leadership dimensions.</p>
+            <button class="link-btn" data-nav="quiz">Take the quiz &rarr;</button>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">02</div>
+            <h3>Career &amp; Skill Mapping</h3>
+            <p>Inspect core vs. recommended skills, salary ranges, growth forecasts, and required degrees for every role.</p>
+            <button class="link-btn" data-nav="careers">Browse careers &rarr;</button>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">03</div>
+            <h3>College &amp; Course Finder</h3>
+            <p>Filter degree and certificate programs by institution type, duration, tuition, and direct career alignment.</p>
+            <button class="link-btn" data-nav="colleges">Find programs &rarr;</button>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">04</div>
+            <h3>1-on-1 Counseling</h3>
+            <p>Schedule personalized mentoring slots with experienced counselors and track session feedback notes.</p>
+            <button class="link-btn" data-nav="counseling">Schedule session &rarr;</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Featured Career Tracks</h2>
+            <p class="muted">High-growth roles from the SQL <code>careers</code> catalog.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" data-nav="careers">View All</button>
+        </div>
+        <div id="homeFeaturedCareers" class="grid-3"></div>
+      </section>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Interactive Career Assessment Quiz</h1>
+          <p class="muted">Discover your strongest career traits and get matched to top roles &amp; courses.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="restartQuizBtn">Restart Quiz</button>
+      </div>
+
+      <div id="quizContainer" class="quiz-shell">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="quizHistorySection" class="section-block hidden">
+        <div class="section-head">
+          <h2>Your Past Assessment Results</h2>
+        </div>
+        <div id="quizHistoryList" class="card"></div>
+      </div>
+    </section>
+
+    <!-- CAREERS & SKILLS VIEW -->
+    <section id="view-careers" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Career Paths &amp; Skills Directory</h1>
+          <p class="muted">Explore career outcomes, salary bands, growth forecasts, and skill requirements.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar card">
+        <input type="search" id="careerSearchInput" class="input" placeholder="Search by career title, summary, or skill (e.g. SQL, UX, Finance)..." />
+        <select id="careerCategoryFilter" class="input">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="careerTraitFilter" class="input">
+          <option value="all">All Traits</option>
+          <option value="technical">Technical</option>
+          <option value="analytical">Analytical</option>
+          <option value="creative">Creative</option>
+          <option value="interpersonal">Interpersonal</option>
+          <option value="leadership">Leadership</option>
+        </select>
+        <select id="careerSortSelect" class="input">
+          <option value="title">Sort: A &ndash; Z</option>
+          <option value="salary_desc">Sort: Highest Salary</option>
+          <option value="salary_asc">Sort: Entry Salary</option>
+        </select>
+      </div>
+
+      <div id="careersGrid" class="grid-3"></div>
+    </section>
+
+    <!-- COLLEGES & COURSES VIEW -->
+    <section id="view-colleges" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Colleges &amp; Courses Directory</h1>
+          <p class="muted">Compare accredited universities, degrees, durations, and tuition fees linked to career paths.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar card">
+        <input type="search" id="collegeSearchInput" class="input" placeholder="Search college, course, location, or target career..." />
+        <select id="collegeTypeFilter" class="input">
+          <option value="all">All Institution Types</option>
+          <option value="Public">Public</option>
+          <option value="Private">Private</option>
+          <option value="Online / Hybrid">Online / Hybrid</option>
+        </select>
+        <select id="courseLevelFilter" class="input">
+          <option value="all">All Degree Levels</option>
+          <option value="Bachelor">Bachelor</option>
+          <option value="Master">Master</option>
+          <option value="Certificate">Certificate</option>
+        </select>
+      </div>
+
+      <div id="coursesGrid" class="grid-2"></div>
+    </section>
+
+    <!-- COUNSELING VIEW -->
+    <section id="view-counseling" class="view">
+      <div class="page-header">
+        <div>
+          <h1>1-on-1 Career Counseling</h1>
+          <p class="muted">Connect with certified counselors for personalized roadmaps, college advice, and interview prep.</p>
+        </div>
+      </div>
+
+      <!-- Counselor Workspace (visible to logged-in counselors) -->
+      <div id="counselorWorkspace" class="hidden"></div>
+
+      <!-- Student / General Counseling Directory & Booking -->
+      <div id="studentCounselingArea">
+        <div class="grid-2 counseling-layout">
+          <div>
+            <h2 class="sub-heading">Verified Counselors</h2>
+            <div id="counselorsList" class="stack-md"></div>
+          </div>
+
+          <div class="card booking-card">
+            <h2>Book a 1-on-1 Session</h2>
+            <p class="muted small">Select a counselor, preferred date, time slot, and topic.</p>
+            <form id="bookingForm" class="form-stack">
+              <label class="field">
+                <span>Counselor</span>
+                <select id="bookCounselorSelect" class="input" required></select>
+              </label>
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Preferred Date</span>
+                  <input type="date" id="bookDateInput" class="input" required />
+                </label>
+                <label class="field">
+                  <span>Available Time Slot</span>
+                  <select id="bookSlotSelect" class="input" required></select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Discussion Topic</span>
+                <input type="text" id="bookTopicInput" class="input" placeholder="e.g. Choosing between Data Science & Software Engineering" required />
+              </label>
+              <label class="field">
+                <span>Questions / Background Notes</span>
+                <textarea id="bookNotesInput" class="input" rows="3" placeholder="Share your current stream, interests, or questions..."></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary">Confirm Booking Request</button>
+            </form>
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-head">
+            <h2>My Counseling Sessions</h2>
+          </div>
+          <div id="mySessionsList" class="card"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ADMIN & SQL VIEW -->
+    <section id="view-admin" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Admin Dashboard &amp; SQL Explorer</h1>
+          <p class="muted">Manage careers, colleges, courses, users, counseling bookings, and inspect or export SQL tables.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary btn-sm" id="exportSqlBtn">Export Live .SQL</button>
+          <button class="btn btn-danger-outline btn-sm" id="resetDbBtn">Reset Seed Data</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <button class="tab-btn active" data-admin-tab="overview">Overview</button>
+        <button class="tab-btn" data-admin-tab="careers">Manage Careers</button>
+        <button class="tab-btn" data-admin-tab="colleges">Colleges &amp; Courses</button>
+        <button class="tab-btn" data-admin-tab="users">Users &amp; Sessions</button>
+        <button class="tab-btn" data-admin-tab="sql">SQL Table Viewer</button>
+      </div>
+
+      <div id="adminTabContent"></div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Details</h3>
+        <button class="icon-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>PathFinder Career Guidance Portal &middot; HTML5, CSS3, JavaScript &amp; Relational SQL</span>
+      <span class="muted">Schema files in <code>sql/schema.sql</code>, <code>sql/seed.sql</code>, <code>sql/queries.sql</code></span>
+    </div>
+  </footer>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
